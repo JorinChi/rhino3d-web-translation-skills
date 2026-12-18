@@ -57,16 +57,29 @@ It prints the target language, its rhino3d.com folder (`content/<web>/`, e.g. `c
      keeps working.
    - Hugo shortcodes: keep names and parameter names; translate only display text (`title`, `subtitle`, `action`,
      `description`, …); keep `type`, `link`, `url`, `page`, `image` as is.
-   - Code blocks, paths, registry keys, commands, URLs stay as in English. Internal links keep the `en` paths.
+   - Code blocks, paths, registry keys, commands, URLs stay as in English (except the help and survey links below).
+     Internal links keep the `en` paths.
    - Rhino command names, product names, file names, e-mails stay in English (`do-not-translate.md`).
    - **Survey link**: the survey ID differs per language. If `content/<web>/surveyeval/index.md` exists, replace the
      English ID from `content/en/surveyeval/index.md` (`survey.mcneel.com/e/<id>`) with the one in your language's page;
      otherwise keep the English link.
+   - **Help links** (Rhino help on docs.mcneel.com): point them to the help in your language.
+     - Links written by hand (Markdown links, `url=` of shortcodes such as `rhino-icon-link`, `unfurl`) like
+       `https://docs.mcneel.com/rhino/<version>/help/en-us/...` or `.../usersguide/en-us/...`: replace `en-us` with your
+       language's `docLang` from the rhino3d.com `config/_default/config.toml` (`[languages.<web>.params]`, e.g. cn →
+       `zh-cn`, jp → `ja-jp`, cs → `cs`). Keep the version, path and `#anchor`.
+     - Verify every new URL first: `curl -s -o /dev/null -w "%{http_code}" <url>`. `200` → use it; anything else
+       (missing pages return `403`) → keep the `en-us` link and list it in the reply. Not every help exists in every
+       language (e.g. `rhino/7/usersguide/zh-cn` is missing).
+     - The `rhino-command` shortcode builds its help link from `docLang` on its own; leave it as is. `gh-component`
+       links to this site's Grasshopper docs, not to docs.mcneel.com.
 4. **Check** every written file:
    `{{PY}} {{REPO}}/tools/web_check.py content/<web>/<path> …`
    `ERROR LANG` (file outside `content/<web>/`) and `ERROR SURVEY` (English survey ID left) must be fixed.
    `WARN TERM` marks terms from `forbidden.txt`: fix them unless the context clearly allows the term (see `style.md`).
    Re-run until it prints `OK` or only warnings you have justified.
+   Then look for help links still in English: `grep -nE "docs\.mcneel\.com/[^ \"]*/en-us/" content/<web>/<path> …`;
+   each hit must be fixed or reported as "no help page in this language".
 5. **New terms**: terms missing from the glossary, the TM and existing pages go under "Suggested new terms" at the end of
    the reply (with evidence). Append them to `{{REPO}}/langs/<lang>/glossary.md` **only after the translator confirms**.
    Never add them on your own.
