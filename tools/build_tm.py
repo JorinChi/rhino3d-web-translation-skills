@@ -72,8 +72,12 @@ def read_tmx(path, target):
 
 
 # ---------- SDLTM (SQLite) ----------
+# Character references that XML 1.0 forbids (control chars other than tab/LF/CR); some TMs contain them.
+BAD_CHARREF_RE = re.compile(r"&#(?:x0*(?:[0-8bcef]|1[0-9a-f])|0*(?:[0-8]|1[124-9]|2[0-9]|3[01]));", re.I)
+
+
 def sdltm_text(xml):
-    root = ET.fromstring(xml)
+    root = ET.fromstring(BAD_CHARREF_RE.sub("", xml))
     return "".join(v.text or "" for v in root.iter("Value"))
 
 
