@@ -1,0 +1,6 @@
+config.json
+work/
+*.tmx
+*.sdltm
+__pycache__/
+*.bak

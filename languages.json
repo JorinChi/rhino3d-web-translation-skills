@@ -1,0 +1,14 @@
+{
+  "cs-cz": {"name": "Czech", "native": "Čeština", "lcid": 1029, "trados": "cs-CZ", "web": "cs", "codes": ["cs-cz", "cs"]},
+  "de-de": {"name": "German", "native": "Deutsch", "lcid": 1031, "trados": "de-DE", "web": "de", "codes": ["de-de", "de"]},
+  "es-es": {"name": "Spanish", "native": "Español", "lcid": 1034, "trados": "es-ES", "web": "es", "codes": ["es-es", "es"]},
+  "fr-fr": {"name": "French", "native": "Français", "lcid": 1036, "trados": "fr-FR", "web": "fr", "codes": ["fr-fr", "fr"]},
+  "it-it": {"name": "Italian", "native": "Italiano", "lcid": 1040, "trados": "it-IT", "web": "it", "codes": ["it-it", "it"]},
+  "ja-jp": {"name": "Japanese", "native": "日本語", "lcid": 1041, "trados": "ja-JP", "web": "jp", "codes": ["ja-jp", "ja"]},
+  "ko-kr": {"name": "Korean", "native": "한국어", "lcid": 1042, "trados": "ko-KR", "web": "kr", "codes": ["ko-kr", "ko"]},
+  "pl-pl": {"name": "Polish", "native": "Polski", "lcid": 1045, "trados": "pl-PL", "web": "pl", "codes": ["pl-pl", "pl"]},
+  "pt-pt": {"name": "Portuguese (Portugal)", "native": "Português", "lcid": 2070, "trados": "pt-PT", "web": "pt", "codes": ["pt-pt", "pt"]},
+  "ru-ru": {"name": "Russian", "native": "Русский", "lcid": 1049, "trados": "ru-RU", "web": "ru", "codes": ["ru-ru", "ru"]},
+  "zh-cn": {"name": "Chinese (Simplified)", "native": "简体中文", "lcid": 2052, "trados": "zh-CN", "web": "cn", "codes": ["zh-cn", "zh-hans", "zh-hans-cn", "zh-sg", "zh"]},
+  "zh-tw": {"name": "Chinese (Traditional)", "native": "繁體中文", "lcid": 1028, "trados": "zh-TW", "web": "tw", "codes": ["zh-tw", "zh-hant", "zh-hant-tw", "zh-hk"]}
+}

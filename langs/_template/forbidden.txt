@@ -1,0 +1,3 @@
+# Forbidden translations: one term per line, '#' starts a comment. Matched case-sensitively as plain substrings.
+# `sdlxliff_tool.py check` and `mdcheck` print "WARN TERM" for target segments containing these terms.
+# Use it for outdated or rejected translations listed as counter-examples in glossary.md.
